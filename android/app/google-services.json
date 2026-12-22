@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "561892698299",
+    "project_id": "ospyoung-68f3e",
+    "storage_bucket": "ospyoung-68f3e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:561892698299:android:5ac60d2c037eb2789ba19e",
+        "android_client_info": {
+          "package_name": "com.team7.youth_guide"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGPMZawA4gwmH7Vi-OWPfDvRAfo8qzGEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
