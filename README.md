@@ -55,19 +55,17 @@ Flutter 앱은 Cloud Firestore에서 정책 목록을 직접 읽습니다. AI �
 
 앱에서 직접 읽을 수 있는 Firestore 데이터는 `policyCatalog`뿐입니다. 쓰기 작업과 나머지 데이터 조회는 서버 함수를 거칩니다. [Firestore 접근 규칙](firestore.rules)
 
-| Firestore 경로 | 용도 |
+| Firestore 컬렉션 | 용도 |
 | --- | --- |
-| <code>policyCatalog/<wbr>current</code> | 현재 버전, 정책 수, 묶음 수, 동기화 시각 |
-| <code>policyCatalog/<wbr>{version}/<wbr>chunks</code> | 버전별 정책 묶음 |
+| `policyCatalog` | 버전별 정책 목록과 동기화 시각 |
 | `policyReviews` | 정책별 공개 후기 |
 | `reviewLimits` | 사용자별·앱 전체 일일 후기 작성 횟수 |
 | `aiUsage` | 사용자별·앱 전체 일일 AI 질문 횟수 |
-| <code>policyAlarms/<wbr>{fidHash}</code> | 앱 설치별 알림 신청 목록 |
-| <code>policyAlarms/<wbr>{fidHash}/<wbr>alarmInbox</code> | 최근 30일 동안 받은 알림 중 최신 50건 |
+| `policyAlarms` | 앱 설치별 알림 설정과 발송 내역 |
 
-`{fidHash}`는 Firebase 설치 ID(FID)를 SHA-256으로 해시한 문서 ID입니다. 알림 설정은 앱 설치 단위로 관리합니다. [문서 ID 생성](functions/src/alarms.ts#L70)
+**정책 갱신** — 서버는 `policyCatalog/{version}/chunks`에 새 정책 목록을 모두 저장한 뒤 `policyCatalog/current`가 가리키는 버전을 바꿉니다. 갱신 직전에 조회를 시작한 앱도 목록을 끝까지 읽을 수 있도록 직전 버전을 보관합니다. [버전 발행](functions/src/catalog.ts) · [목록 조회](lib/repositories/firestore_policy_repository.dart)
 
-서버는 새 버전의 정책 묶음을 모두 저장한 뒤 `current`를 갱신합니다. 갱신 직전에 조회를 시작한 앱도 목록을 끝까지 읽을 수 있도록 직전 버전을 보관합니다. [버전 발행](functions/src/catalog.ts) · [목록 조회](lib/repositories/firestore_policy_repository.dart)
+**알림 설정** — `policyAlarms/{fidHash}`의 문서 ID는 Firebase 설치 ID(FID)를 SHA-256으로 해시한 값입니다. 알림함은 `policyAlarms/{fidHash}/alarmInbox`에서 최근 30일 동안 받은 알림을 최신순으로 최대 50건까지 불러옵니다. [알림 저장과 조회](functions/src/alarms.ts#L70)
 
 ### AI 추천 흐름
 
