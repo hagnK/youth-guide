@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="768" viewBox="0 0 1080 768" role="img" aria-labelledby="title desc">
-  <title id="title">AI 정책 추천 요청부터 정책 카드 표시까지</title>
+  <title id="title">AI 정책 추천 요청과 응답 순서</title>
   <desc id="desc">서버가 요청과 사용량을 확인하고 정책 목록을 준비한다. Gemini가 검색을 요청하면 서버가 조건을 적용하고 검색 결과를 보낸다. 답변 속 정책 ID를 실제 검색 결과와 대조한 뒤 앱에 반환한다.</desc>
   <defs>
     <marker id="to" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="724" viewBox="0 0 1080 724" role="img" aria-labelledby="title desc">
-  <title id="title">청년 맞춤 정책 가이드 인프라</title>
+  <title id="title">청년 맞춤 정책 가이드의 Firebase 인프라 구조</title>
   <desc id="desc">Flutter 앱은 Firestore의 공개 정책을 직접 읽고, 상담과 후기 및 알림은 Cloud Functions에 요청한다. 서버는 온통청년과 Gemini를 호출하고, 매일 정책 수집과 알림 발송을 실행한다.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">

@@ -48,7 +48,7 @@ flutter run -d chrome
 
 Flutter 앱은 **정책 목록을 Cloud Firestore에서 직접 읽고** 기기에서 검색과 조건 비교를 처리합니다. AI 상담, 공개 후기, 일정 알림은 **Cloud Functions**를 거칩니다. 서버는 TypeScript와 Node.js 22로 구현했으며 서울 리전(`asia-northeast3`)에서 실행됩니다.
 
-[![Flutter 앱의 Firestore 직접 조회 경로와 Cloud Functions를 통한 외부 API 호출, 인증, 예약 작업 및 알림 발송 구조](docs/diagrams/infrastructure.svg)](docs/diagrams/infrastructure.svg)
+[![Flutter 앱과 Firebase 서비스, 온통청년 및 Gemini API의 연결 구조](docs/diagrams/firebase-architecture.svg)](docs/diagrams/firebase-architecture.svg)
 
 - **인증과 API 키** — AI 질문, 공개 후기 작성, 알림 설정 시 Firebase Authentication으로 익명 로그인합니다. 서버는 Secret Manager에서 온통청년과 Gemini 키를 필요한 함수에만 제공합니다. [서버 함수와 인증 처리](functions/src/index.ts)
 - **매일 04시 · 정책 수집** — `syncPolicies`가 [온통청년 Open API](https://www.youthcenter.go.kr/cmnFooter/openapiIntro/oaiDoc)에서 공고를 수집하고, 지역 코드와 신청 조건을 정리해 새 정책 목록을 발행합니다. [수집 코드](functions/src/youthcenter.ts) · [정책 데이터 정리](functions/src/policy.ts)
@@ -73,7 +73,9 @@ Firestore 보안 규칙은 앱에 `policyCatalog`의 읽기만 허용합니다. 
 
 “내 조건에 맞는 주거 지원을 찾아줘”라고 질문하면 `recommendPolicies`가 사용자별·앱 전체 일일 한도를 확인하고 정책 목록을 준비합니다. 아래는 서버가 목록을 새로 읽고 한 번 검색해 답변하는 경우입니다.
 
-[![앱의 질문을 받은 서버가 인증과 사용량을 확인하고 Firestore의 정책 목록을 검색한 뒤 Gemini 답변의 정책 ID를 검증하는 순서](docs/diagrams/policy-recommendation.svg)](docs/diagrams/policy-recommendation.svg)
+[![Cloud Functions가 Firestore에서 정책을 조회하고 Gemini가 답변에 포함한 정책 ID를 검증하는 순서](docs/diagrams/policy-recommendation-sequence.svg)](docs/diagrams/policy-recommendation-sequence.svg)
+
+실선 화살표는 요청을, 점선 화살표는 응답을 나타냅니다. Cloud Functions 열의 상자는 서버가 직접 처리하는 단계입니다.
 
 1. **검색 조건 적용** — Gemini가 `search_policies` 호출을 요청하면 서버가 인자를 검증합니다. 질문에 나이나 지역을 직접 지정하면 해당 조건을 우선합니다. [검색 조건과 필터](functions/src/search.ts)
 2. **추천 근거 확인** — 서버는 마감됐거나 조건이 명확히 맞지 않는 공고를 제외하고 후보를 Gemini에 전달합니다. 답변에 포함된 정책 ID 중 실제 검색 결과에 있는 ID만 최대 5개까지 앱에 보냅니다. [추천과 ID 검증](functions/src/recommend.ts)
