@@ -1,0 +1,20 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "policyReviews",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "policyId", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "chunks", "fieldPath": "policies", "indexes": [] },
+    { "collectionGroup": "aiUsage", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "reviewLimits", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "alarmInbox", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "policyReviews", "fieldPath": "body", "indexes": [] },
+    { "collectionGroup": "policyReviews", "fieldPath": "pinHash", "indexes": [] }
+  ]
+}
