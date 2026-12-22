@@ -3,81 +3,68 @@
   <desc id="desc">Flutter 앱은 Firestore의 공개 정책을 직접 읽고, 상담과 후기 및 알림은 Cloud Functions에 요청한다. 서버는 온통청년과 Gemini를 호출하고, 매일 정책 수집과 알림 발송을 실행한다.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
-      <path d="M1 1L7 4 1 7Z" fill="#506482"/>
-    </marker>
-    <marker id="read" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-      <path d="M1 1L7 4 1 7Z" fill="#087562"/>
+      <path d="M1 1L7 4 1 7Z" fill="#000"/>
     </marker>
     <style>
-      text { font: 500 18px 'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; fill:#3b4d68; text-anchor:middle }
-      .name { font-size:23px; font-weight:700; fill:#132747 }
-      .card { fill:white; stroke:#ccd7e6; stroke-width:1.6 }
-      .link { fill:none; stroke:#506482; stroke-width:2.6; stroke-linejoin:round; marker-end:url(#arrow) }
+      text { font: 400 18px 'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; fill:#000; text-anchor:middle }
+      .name { font-size:23px; font-weight:700 }
+      .node { fill:#fff; stroke:#000; stroke-width:1.8 }
+      .divider { stroke:#000; stroke-width:1.2 }
+      .link { fill:none; stroke:#000; stroke-width:2; marker-end:url(#arrow) }
       .both { marker-start:url(#arrow) }
-      .label { font-size:17px; font-weight:600 }
-      .blue { fill:#294cce }
-      .teal { fill:#087562 }
-      .light { fill:#fff }
-      .icon { fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round }
+      .label { font-size:17px; font-weight:500 }
+      .bold { font-weight:700 }
     </style>
   </defs>
-  <rect width="1080" height="724" rx="20" fill="#f5f8fd"/>
+  <rect width="1080" height="724" fill="#fff"/>
 
   <!-- Authentication, public catalog and server secrets -->
-  <rect class="card" x="24" y="24" width="272" height="114" rx="16"/>
+  <rect class="node" x="24" y="24" width="272" height="114"/>
   <text class="name" x="160" y="74">Firebase Auth</text>
   <text x="160" y="108">익명 로그인</text>
-  <rect x="395" y="24" width="290" height="114" rx="16" fill="#e2f7f1" stroke="#7bc8bb" stroke-width="1.8"/>
-  <g class="icon" color="#087562" transform="translate(425 52)">
-    <ellipse cx="13" cy="6" rx="12" ry="5"/>
-    <path d="M1 6v18c0 7 24 7 24 0V6M1 15c0 7 24 7 24 0"/>
-  </g>
-  <text class="name teal" x="563" y="75">Cloud Firestore</text>
-  <text class="teal" x="540" y="108">정책 · 후기 · 알림 · 사용량</text>
-  <rect class="card" x="784" y="24" width="272" height="114" rx="16"/>
+  <rect class="node" x="395" y="24" width="290" height="114"/>
+  <text class="name" x="540" y="74">Cloud Firestore</text>
+  <text x="540" y="108">정책 · 후기 · 알림 · 사용량</text>
+  <rect class="node" x="784" y="24" width="272" height="114"/>
   <text class="name" x="920" y="74">Secret Manager</text>
   <text x="920" y="108">온통청년 · Gemini API 키</text>
 
   <path class="link both" d="M90 240V141"/>
   <text class="label" x="132" y="198">인증</text>
-  <path d="M222 242V194H445V141" fill="none" stroke="#087562" stroke-width="2.8" marker-end="url(#read)"/>
-  <text class="label teal" x="332" y="182">정책 목록 직접 조회</text>
+  <path class="link" d="M222 242V194H445V141"/>
+  <text class="label" x="332" y="182">정책 목록 직접 조회</text>
   <path class="link both" d="M510 240V141"/>
   <text class="label" x="564" y="198">읽기·쓰기</text>
   <path class="link" d="M920 138V194H650V240"/>
   <text class="label" x="785" y="182">함수별 키 제공</text>
 
   <!-- Client and callable functions -->
-  <rect x="24" y="242" width="272" height="256" rx="18" fill="#e9efff" stroke="#95acf9" stroke-width="1.8"/>
-  <g class="icon" color="#294cce" transform="translate(86 270)">
-    <rect x="1" y="1" width="18" height="28" rx="3"/>
-    <path d="M8 24h4"/>
-  </g>
-  <text class="name blue" x="180" y="293">Flutter 앱</text>
-  <text x="160" y="325">웹 · Android</text>
+  <rect class="node" x="24" y="242" width="272" height="256"/>
+  <text class="name" x="160" y="290">Flutter 앱</text>
+  <text x="160" y="322">웹 · Android</text>
   <text x="160" y="356">검색 필터 · 조건 비교</text>
-  <rect x="40" y="381" width="240" height="99" rx="12" fill="#fff"/>
-  <text class="blue" x="160" y="416" style="font-weight:700">기기 저장소</text>
-  <text x="160" y="451">프로필 · 저장한 정책 · 메모</text>
+  <path class="divider" d="M24 381H296"/>
+  <text class="bold" x="160" y="426">기기 저장소</text>
+  <text x="160" y="461">프로필 · 저장한 정책 · 메모</text>
 
-  <rect x="395" y="242" width="290" height="256" rx="18" fill="#284bc6"/>
-  <text class="name light" x="540" y="290">Cloud Functions</text>
-  <text x="540" y="322" style="fill:#d9e5ff">Node.js 22 · 서울 리전</text>
-  <path d="M421 346H659" stroke="#7190ee" stroke-width="1.5"/>
-  <text class="light" x="540" y="384">정책 검색 · AI 상담</text>
-  <text class="light" x="540" y="421">공개 후기 · 알림 설정</text>
-  <text class="light" x="540" y="458">정책 동기화 · 알림 발송</text>
+  <rect class="node" x="395" y="242" width="290" height="256"/>
+  <text class="name" x="540" y="290">Cloud Functions</text>
+  <text x="540" y="322">Node.js 22 · 서울 리전</text>
+  <path class="divider" d="M395 346H685"/>
+  <text x="540" y="384">정책 검색 · AI 상담</text>
+  <text x="540" y="421">공개 후기 · 알림 설정</text>
+  <text x="540" y="458">정책 동기화 · 알림 발송</text>
   <path class="link both" d="M299 371H392"/>
   <text class="label" x="345" y="354">함수 호출</text>
 
   <!-- External services -->
-  <rect class="card" x="784" y="242" width="272" height="112" rx="16"/>
+  <rect class="node" x="784" y="242" width="272" height="112"/>
   <text class="name" x="920" y="290">온통청년 Open API</text>
   <text x="920" y="324">정책 공고 · 신청 요건</text>
   <path class="link both" d="M688 299H781"/>
   <text class="label" x="735" y="283">공고 수집</text>
-  <rect x="784" y="386" width="272" height="112" rx="16" fill="#f1ecff" stroke="#c0aeef" stroke-width="1.8"/>
-  <text class="name" x="920" y="434" style="fill:#6740ae">Gemini API</text>
+  <rect class="node" x="784" y="386" width="272" height="112"/>
+  <text class="name" x="920" y="434">Gemini API</text>
   <text x="920" y="468">검색 요청 · 답변 생성</text>
   <path class="link both" d="M688 443H781"/>
   <text class="label" x="735" y="427">AI 상담</text>
@@ -89,15 +76,15 @@
   <text class="label" x="143" y="551">푸시 알림</text>
   <path class="link" d="M610 588V501"/>
   <text class="label" x="670" y="551">예약 실행</text>
-  <rect class="card" x="24" y="588" width="272" height="112" rx="16"/>
+  <rect class="node" x="24" y="588" width="272" height="112"/>
   <text class="name" x="160" y="636">Cloud Messaging</text>
   <text x="160" y="670">기기별 알림 전달</text>
-  <rect class="card" x="395" y="588" width="661" height="112" rx="16"/>
+  <rect class="node" x="395" y="588" width="661" height="112"/>
   <text class="name" x="540" y="636">Cloud Scheduler</text>
   <text x="540" y="670">매일 · 한국 시간</text>
-  <path d="M685 609V679" stroke="#d8e0ef" stroke-width="2"/>
-  <text class="blue" x="754" y="633" style="font-weight:700">04:00</text>
-  <text class="blue" x="754" y="672" style="font-weight:700">09:00</text>
+  <path class="divider" d="M685 588V700"/>
+  <text class="bold" x="754" y="633">04:00</text>
+  <text class="bold" x="754" y="672">09:00</text>
   <text x="914" y="633">정책 목록 갱신</text>
   <text x="914" y="672">신청 일정 알림 발송</text>
 </svg>
